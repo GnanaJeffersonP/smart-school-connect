@@ -121,6 +121,9 @@ app.put("/update", function(req, res) {
 });
 
 // Start Server
-app.listen(3000, function() {
-  console.log("server started...");
+// Start Server
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, function() {
+  console.log(`Server started on port ${PORT}`);
 });

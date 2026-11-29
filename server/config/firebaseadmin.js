@@ -1,15 +1,20 @@
-
 const { initializeApp, cert } = require("firebase-admin/app");
 const { getAuth } = require("firebase-admin/auth");
 
-const serviceAccount = require("../serviceAccountKey.json");
+let serviceAccount;
 
-// Initialize Firebase Admin
+if (process.env.FIREBASE_SERVICE_ACCOUNT) {
+  // Production: credentials provided by Render environment variable
+  serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
+} else {
+  // Local development: load local credentials file
+  serviceAccount = require("../serviceAccountKey.json");
+}
+
 const app = initializeApp({
-  credential: cert(serviceAccount)
+  credential: cert(serviceAccount),
 });
 
-// Initialize Firebase Authentication
 const auth = getAuth(app);
 
 console.log("Firebase Admin connected successfully!");
