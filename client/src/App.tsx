@@ -24,12 +24,12 @@ import ParentFees from "./pages/parent/ParentFees";
 import ParentAbout from "./pages/parent/ParentAbout";
 
 // Student pages
-import StudentDashboard from "./pages/StudentDashboard";
-import DashboardHome from "./pages/DashboardHome";
-import Profile from "./pages/Profile";
-import Attendance from "./pages/Attendance";
-import Timetable from "./pages/Timetable";
 
+import DashboardHome from "./pages/DashboardHome";
+import StudentDashboard from "./pages/studentDashboard.jsx";
+import Profile from "./pages/profile.jsx";
+import Attendance from "./pages/attendance.jsx";
+import Timetable from "./pages/timetable.jsx";
 // Assignment pages
 import StudentAssignments from "./pages/assignments/StudentAssignments";
 import TeacherAssignments from "./pages/assignments/TeacherAssignments";
