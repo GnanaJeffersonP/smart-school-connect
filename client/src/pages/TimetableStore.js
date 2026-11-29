@@ -2,8 +2,9 @@
 import { useEffect, useState } from "react";
 import auth from "../firebase";
 
-const API =
-  import.meta.env.VITE_API_URL || "http://localhost:3000";
+import API_URL from "../config/api";
+
+const API = API_URL;
 
 const EVENT = "timetable-changed";
 const POLL_MS = 15000;

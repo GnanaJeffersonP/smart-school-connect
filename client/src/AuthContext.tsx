@@ -6,6 +6,7 @@ import {
   useState,
   ReactNode
 } from "react";
+import API_URL from "./config/api";
 
 import { onAuthStateChanged, getIdToken } from "firebase/auth";
 import auth from "./firebase";
@@ -35,7 +36,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       getIdToken(currentUser)
         .then((token) => {
-          return fetch("http://localhost:3000/profile", {
+        return fetch(`${API_URL}/profile`, {
             headers: {
               Authorization: `Bearer ${token}`
             }

@@ -1,11 +1,12 @@
-import auth from "../../firebase";// your existing Firebase setup (adjust the path if needed)
+import auth from "../../firebase";
+import API_URL from "../../config/api";// your existing Firebase setup (adjust the path if needed)
 
 /* Attendance API calls.
    Every request sends the signed-in user's Firebase ID token:
    Authorization: Bearer <token>
    If your project already has an API/Axios helper, you can swap request() for it. */
 
-const API = import.meta.env.VITE_API_URL || "http://localhost:3000";
+const API = API_URL;
 
 async function authHeaders() {
   if (auth.authStateReady) await auth.authStateReady(); // wait until Firebase has restored the login

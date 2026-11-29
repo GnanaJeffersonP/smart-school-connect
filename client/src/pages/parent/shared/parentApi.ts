@@ -4,6 +4,7 @@ import { onAuthStateChanged, signOut, type Auth, type User } from "firebase/auth
 import firebaseAuth from "../../../firebase";
 import { DEMO_FEES, DEMO_OVERVIEW } from "./parentDemoData";
 import type { ChildOverview, FeeSummary, ParentProfile } from "./parentTypes";
+import API_URL from "../../../config/api.js";
 
 export type LinkedChild = {
   _id: string;
@@ -25,7 +26,7 @@ export type ParentAttendanceRecord = {
 };
 const auth = firebaseAuth as Auth;
 
-const API = (import.meta.env.VITE_API_URL as string | undefined) ?? "http://localhost:3000";
+const API = API_URL;
 
 /* Demo mode is ON unless .env contains  VITE_PARENT_DEMO=false
    In demo mode NO backend request is made and the screens show DEMO_ data. */

@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import login from "../assets/Login.png";
+import API_URL from "../config/api";
 import {
   getIdToken,
   signInWithEmailAndPassword,
@@ -32,7 +33,7 @@ function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
       return getIdToken(user, true);
     })
     .then((token) => {
-      return fetch("http://localhost:3000/profile", {
+      return fetch(`${API_URL}/profile`, {
         method: "GET",
         headers: {
           Authorization: `Bearer ${token}`,

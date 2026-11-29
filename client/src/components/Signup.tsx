@@ -2,6 +2,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import login from "../assets/Login.png";
+import API_URL from "../config/api";
+
 import {
   createUserWithEmailAndPassword,
   updateProfile,
@@ -61,7 +63,7 @@ const SECTION_OPTIONS = ["A", "B", "C"];
 
     const token = await getIdToken(pendingParentUser, true);
 
-    const response = await fetch("http://localhost:3000/api/parents/register", {
+    const response = await fetch(`${API_URL}/api/parents/register`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -155,8 +157,8 @@ const handleSignup = (e: React.FormEvent<HTMLFormElement>) => {
     .then((token) => {
       const endpoint =
         role === "teacher"
-          ? "http://localhost:3000/api/teachers/register"
-          : "http://localhost:3000/register";
+          ? `${API_URL}/api/teachers/register`
+          : `${API_URL}/register`;
 
      const requestBody =
   role === "teacher"
