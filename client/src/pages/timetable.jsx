@@ -1,6 +1,5 @@
 
-import { DAYS, useTimetable } from "./timetableStore";
-
+import { DAYS, useTimetable } from "./TimetableStore.js";
 /* Student view: read-only */
 export default function Timetable({ className = "Grade XII" }) {
 

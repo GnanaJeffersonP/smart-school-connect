@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-import login from "../assets/login.png";
+import login from "../assets/Login.png";
 import {
   getIdToken,
   signInWithEmailAndPassword,

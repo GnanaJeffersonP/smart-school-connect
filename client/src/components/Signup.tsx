@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import login from "../assets/login.png";
+import login from "../assets/Login.png";
 import {
   createUserWithEmailAndPassword,
   updateProfile,

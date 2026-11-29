@@ -21,7 +21,7 @@ import {
   FlaskConical,
 } from "lucide-react";
 
-import "./Profile.css";
+import "./profile.css";
 
 // Initial profile data
 const initialData = {

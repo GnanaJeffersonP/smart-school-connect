@@ -6,8 +6,8 @@ import {
   DEFAULT_ROWS,
   useTimetable,
   saveTimetable,
-  resetTimetable
-} from "./timetableStore";
+  resetTimetable,
+} from "./TimetableStore.js";
 
 import { CLASSES } from "./assignments/assignmentStore";
 
