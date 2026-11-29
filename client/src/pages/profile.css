@@ -1,0 +1,576 @@
+
+/* =========================================
+   ELORA STUDENT PORTAL - DARK NAVY / GOLD
+   Prepared for future Morning / Night toggle
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+/* Theme variables */
+.page {
+  --bg-main: #0a1a3a;
+  --bg-deep: #040a17;
+  --bg-card: #111c31;
+  --bg-card-secondary: #172338;
+
+  --border: rgba(255, 255, 255, 0.1);
+  --border-hover: rgba(245, 199, 107, 0.4);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+
+  --gold: #f5c76b;
+  --gold-bright: #ffd43b;
+
+  min-height: 100vh;
+  padding: 24px;
+
+  background: linear-gradient(
+    to bottom,
+    var(--bg-main),
+    var(--bg-deep)
+  );
+
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: var(--text-primary);
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.header-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+
+  background: rgba(245, 199, 107, 0.12);
+  color: var(--gold);
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid rgba(245, 199, 107, 0.2);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 26px;
+  color: var(--text-primary);
+}
+
+.header p {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.btn-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 12px 22px;
+  border: none;
+  border-radius: 30px;
+
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+}
+
+.btn-yellow {
+  background: var(--gold);
+  color: #0a1a3a;
+}
+
+.btn-yellow:hover {
+  background: var(--gold-bright);
+  transform: translateY(-1px);
+  box-shadow: 0 0 20px rgba(245, 199, 107, 0.25);
+}
+
+.btn-light {
+  background: var(--bg-card-secondary);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+}
+
+.btn-light:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--border-hover);
+}
+
+/* =========================================
+   TOAST
+========================================= */
+
+.toast {
+  background: rgba(16, 185, 129, 0.12);
+  color: #6ee7b7;
+
+  border: 1px solid rgba(16, 185, 129, 0.25);
+
+  padding: 10px 16px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+
+  font-weight: 600;
+}
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.layout {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+/* =========================================
+   LEFT PROFILE CARD
+========================================= */
+
+.card-left {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+
+  border-radius: 18px;
+  overflow: hidden;
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.card-top {
+  background: linear-gradient(
+    160deg,
+    #12294a 0 38%,
+    #111c31 38%
+  );
+
+  text-align: center;
+  padding: 28px 16px 20px;
+}
+
+.avatar-wrap {
+  position: relative;
+  width: 130px;
+  margin: 0 auto 14px;
+}
+
+.avatar {
+  width: 130px;
+  height: 130px;
+
+  border-radius: 50%;
+  border: 5px solid var(--gold);
+
+  background: var(--bg-card-secondary);
+
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.camera {
+  position: absolute;
+  right: 0;
+  bottom: 6px;
+
+  width: 34px;
+  height: 34px;
+
+  border-radius: 50%;
+  border: 3px solid var(--bg-card);
+
+  background: var(--gold);
+  color: #0a1a3a;
+
+  display: grid;
+  place-items: center;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.camera:hover {
+  transform: scale(1.1);
+}
+
+.card-top h2 {
+  margin: 8px 0;
+  font-size: 24px;
+  color: var(--text-primary);
+}
+
+.badge {
+  display: inline-block;
+
+  background: rgba(245, 199, 107, 0.15);
+  color: var(--gold);
+
+  border: 1px solid rgba(245, 199, 107, 0.25);
+
+  padding: 4px 14px;
+  border-radius: 20px;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.grade-line {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+
+  margin: 14px 0 0;
+  color: var(--text-secondary);
+}
+
+/* =========================================
+   PROFILE CARD BOTTOM
+========================================= */
+
+.card-bottom {
+  list-style: none;
+  margin: 0;
+  padding: 14px 18px;
+
+  background: #0b1729;
+  color: var(--text-primary);
+
+  border-top: 1px solid var(--border);
+}
+
+.card-bottom li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 10px 0;
+  font-size: 14px;
+
+  color: #cbd5e1;
+}
+
+.card-bottom li svg {
+  color: var(--gold);
+}
+
+.card-bottom li span {
+  flex: 1;
+}
+
+.card-bottom .active {
+  background: rgba(16, 185, 129, 0.15);
+  color: #6ee7b7;
+
+  border: 1px solid rgba(16, 185, 129, 0.2);
+
+  padding: 3px 14px;
+  border-radius: 20px;
+
+  font-size: 13px;
+}
+
+/* =========================================
+   RIGHT PANELS
+========================================= */
+
+.panel {
+  background: var(--bg-card);
+
+  border: 1px solid var(--border);
+  border-radius: 18px;
+
+  padding: 22px;
+  margin-bottom: 20px;
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.panel h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin: 0 0 18px;
+  padding-bottom: 14px;
+
+  font-size: 20px;
+  color: var(--text-primary);
+
+  border-bottom: 1px solid var(--border);
+}
+
+.title-icon {
+  width: 38px;
+  height: 38px;
+
+  border-radius: 10px;
+
+  background: rgba(245, 199, 107, 0.12);
+  color: var(--gold);
+
+  border: 1px solid rgba(245, 199, 107, 0.2);
+
+  display: grid;
+  place-items: center;
+}
+
+/* =========================================
+   INFORMATION GRID
+========================================= */
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.info-row {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.icon {
+  flex-shrink: 0;
+
+  width: 40px;
+  height: 40px;
+
+  border-radius: 50%;
+
+  background: rgba(59, 130, 246, 0.12);
+  color: #60a5fa;
+
+  border: 1px solid rgba(59, 130, 246, 0.2);
+
+  display: grid;
+  place-items: center;
+}
+
+.info-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.info-text label,
+.tile label {
+  display: block;
+
+  font-size: 13px;
+  color: var(--text-secondary);
+
+  margin-bottom: 3px;
+}
+
+.info-text strong {
+  font-size: 16px;
+  line-height: 1.4;
+
+  color: var(--text-primary);
+}
+
+/* =========================================
+   INPUTS - SCOPED TO PROFILE PAGE
+========================================= */
+
+.page input,
+.page select,
+.page textarea {
+  width: 100%;
+
+  padding: 8px 10px;
+  font-size: 15px;
+  font-family: inherit;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+
+  background: #0b1729;
+  color: var(--text-primary);
+}
+
+.page input::placeholder,
+.page textarea::placeholder {
+  color: #64748b;
+}
+
+.page input:focus,
+.page select:focus,
+.page textarea:focus {
+  outline: 2px solid var(--gold);
+  border-color: var(--gold);
+}
+
+.page input:disabled,
+.page select:disabled,
+.page textarea:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.error {
+  display: block;
+  color: #f87171;
+
+  font-size: 12px;
+  margin-top: 3px;
+}
+
+/* =========================================
+   ACADEMIC TILES
+========================================= */
+
+.academic-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.tile {
+  border-radius: 14px;
+  padding: 16px;
+
+  text-align: center;
+
+  border: 1px solid var(--border);
+  transition: all 0.25s ease;
+}
+
+.tile:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-hover);
+}
+
+.tile svg {
+  margin-bottom: 6px;
+}
+
+.tile strong {
+  font-size: 17px;
+  color: var(--text-primary);
+}
+
+.tile input {
+  text-align: center;
+}
+
+/* Dark versions of original tile colors */
+
+.tile-yellow {
+  background: rgba(245, 199, 107, 0.08);
+  border-color: rgba(245, 199, 107, 0.2);
+}
+
+.tile-yellow svg {
+  color: var(--gold);
+}
+
+.tile-blue {
+  background: rgba(59, 130, 246, 0.08);
+  border-color: rgba(59, 130, 246, 0.2);
+}
+
+.tile-blue svg {
+  color: #60a5fa;
+}
+
+.tile-green {
+  background: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.2);
+}
+
+.tile-green svg {
+  color: #6ee7b7;
+}
+
+.tile-purple {
+  background: rgba(139, 92, 246, 0.08);
+  border-color: rgba(139, 92, 246, 0.2);
+}
+
+.tile-purple svg {
+  color: #c4b5fd;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .academic-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 14px;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  .header h1 {
+    font-size: 22px;
+  }
+
+  .academic-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .btn {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+}
