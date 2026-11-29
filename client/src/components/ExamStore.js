@@ -92,7 +92,7 @@ export function useClassStudents(className) {
         const token = await getIdToken(user);
 
         const response = await fetch(
-          `http://localhost:3000/api/exams/students?className=${encodeURIComponent(className)}`,
+          `https://smart-school-connect-7b1m.onrender.com/api/exams/students?className=${encodeURIComponent(className)}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -271,7 +271,7 @@ export async function createExam(data) {
     const token = await getIdToken(user);
 
     const response = await fetch(
-      "http://localhost:3000/api/exams",
+      "https://smart-school-connect-7b1m.onrender.com/api/exams",
       {
         method: "POST",
         headers: {
@@ -314,7 +314,7 @@ export async function deleteExam(id) {
     const token = await getIdToken(user);
 
     const response = await fetch(
-      `http://localhost:3000/api/exams/${id}`,
+      `https://smart-school-connect-7b1m.onrender.com/api/exams/${id}`,
       {
         method: "DELETE",
         headers: {
@@ -369,7 +369,7 @@ export const addPaper = async (examId, paper) => {
   const token = await getIdToken(user);
 
   const response = await fetch(
-    `http://localhost:3000/api/exams/${examId}/papers`,
+    `https://smart-school-connect-7b1m.onrender.com/api/exams/${examId}/papers`,
     {
       method: "POST",
       headers: {
@@ -407,7 +407,7 @@ export const removePaper = async (examId, paperId) => {
   const token = await getIdToken(user);
 
   const response = await fetch(
-    `http://localhost:3000/api/exams/${examId}/papers/${paperId}`,
+    `https://smart-school-connect-7b1m.onrender.com/api/exams/${examId}/papers/${paperId}`,
     {
       method: "DELETE",
       headers: {
@@ -443,7 +443,7 @@ export async function setPublished(examId, published) {
   const token = await getIdToken(user);
 
   const response = await fetch(
-    `http://localhost:3000/api/exams/${examId}/publish`,
+    `https://smart-school-connect-7b1m.onrender.com/api/exams/${examId}/publish`,
     {
       method: "PUT",
       headers: {
@@ -481,7 +481,7 @@ export async function saveMarks(examId, scores) {
   const token = await getIdToken(user);
 
   const response = await fetch(
-    `http://localhost:3000/api/exams/${examId}/marks`,
+    `https://smart-school-connect-7b1m.onrender.com/api/exams/${examId}/marks`,
     {
       method: "PUT",
       headers: {
@@ -519,7 +519,7 @@ export async function fetchMarks(examId) {
   const token = await getIdToken(user);
 
   const response = await fetch(
-    `http://localhost:3000/api/exams/${examId}/marks`,
+    `https://smart-school-connect-7b1m.onrender.com/api/exams/${examId}/marks`,
     {
       headers: {
         Authorization: `Bearer ${token}`,
@@ -552,7 +552,7 @@ export async function fetchStudentResults(examId) {
   const token = await getIdToken(user);
 
   const response = await fetch(
-    `http://localhost:3000/api/exams/student/${examId}/results`,
+    `https://smart-school-connect-7b1m.onrender.com/api/exams/student/${examId}/results`,
     {
       headers: {
         Authorization: `Bearer ${token}`,
@@ -625,11 +625,11 @@ export function useExams(role = "teacher") {
         let endpoint;
 
         if (role === "student") {
-          endpoint = "http://localhost:3000/api/exams/student/exams";
+          endpoint = "https://smart-school-connect-7b1m.onrender.com/api/exams/student/exams";
         } else if (role === "parent") {
-          endpoint = "http://localhost:3000/api/parents/exams";
+          endpoint = "https://smart-school-connect-7b1m.onrender.com/api/parents/exams";
         } else {
-          endpoint = "http://localhost:3000/api/exams";
+          endpoint = "https://smart-school-connect-7b1m.onrender.com/api/exams";
         }
 
         const response = await fetch(endpoint, {
@@ -718,7 +718,7 @@ export const fetchParentExams = async () => {
   const token = await getIdToken(user);
 
   const response = await fetch(
-    "http://localhost:3000/api/parents/exams",
+    "https://smart-school-connect-7b1m.onrender.com/api/parents/exams",
     {
       headers: {
         Authorization: `Bearer ${token}`,

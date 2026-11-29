@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import { getIdToken, onAuthStateChanged } from "firebase/auth";
 import { Outlet, useNavigate } from "react-router-dom";
+import API_URL from "../config/api";
 
 import Navbar from "../common/navbar";
 import auth from "../firebase.js";
@@ -20,14 +21,14 @@ function StudentDashboard() {
       }
 
       getIdToken(user)
-        .then((token) => {
-          return fetch("http://localhost:3000/profile", {
-            method: "GET",
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          });
-        })
+  .then((token) => {
+    return fetch(`${API_URL}/profile`, {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  })
         .then((response) => {
           if (!response.ok) {
             throw new Error("Failed to fetch student profile");

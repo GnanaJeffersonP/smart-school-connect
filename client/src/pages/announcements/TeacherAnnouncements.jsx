@@ -51,7 +51,7 @@ useEffect(() => {
     user.getIdToken()
       .then((token) => {
         return axios.get(
-          "http://localhost:3000/api/announcements",
+          "https://smart-school-connect-7b1m.onrender.com/api/announcements",
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -136,7 +136,7 @@ const addAnnouncement = (status) => {
   user.getIdToken()
     .then(function (token) {
       return axios.post(
-        "http://localhost:3000/api/announcements",
+        "https://smart-school-connect-7b1m.onrender.com/api/announcements",
         {
           title: title.trim(),
           description: description.trim(),
@@ -219,7 +219,7 @@ const handleDelete = (id) => {
     .getIdToken()
     .then((token) => {
       return axios.delete(
-        `http://localhost:3000/api/announcements/${id}`,
+        `https://smart-school-connect-7b1m.onrender.com/api/announcements/${id}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -293,7 +293,7 @@ const handleUpdate = () => {
     .getIdToken()
     .then((token) => {
       return axios.put(
-        `http://localhost:3000/api/announcements/${editingId}`,
+        `https://smart-school-connect-7b1m.onrender.com/api/announcements/${editingId}`,
         {
           title: title.trim(),
           description: description.trim(),

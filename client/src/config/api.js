@@ -1,5 +1,3 @@
-const API_URL =
-  import.meta.env.VITE_API_URL ||
-  "http://localhost:3000";
+const API_URL = "https://smart-school-connect-7b1m.onrender.com";
 
 export default API_URL;

@@ -32,7 +32,7 @@ function StudentAnnounce() {
       user.getIdToken()
         .then(function (token) {
           return axios.get(
-            "http://localhost:3000/api/announcements/student",
+            "https://smart-school-connect-7b1m.onrender.com/api/announcements/student",
             {
               headers: {
                 Authorization: `Bearer ${token}`

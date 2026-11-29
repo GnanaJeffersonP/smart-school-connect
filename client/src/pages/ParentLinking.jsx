@@ -41,7 +41,7 @@ function ParentLinking() {
 
       const token = await getIdToken(user, true);
 
-      const response = await fetch("http://localhost:3000/api/parents/link", {
+      const response = await fetch("https://smart-school-connect-7b1m.onrender.com/api/parents/link", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
