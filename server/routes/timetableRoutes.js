@@ -1,6 +1,6 @@
 
 const express = require("express");
-const Timetable = require("../models/Timetable");
+const Timetable = require("../models/timetable");
 const requireTeacher = require("../middleware/requireTeacher");
 
 const router = express.Router();
